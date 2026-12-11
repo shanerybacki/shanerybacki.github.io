@@ -1,57 +1,40 @@
-# Basic Information 
+# ---------------------------------------------------------------------------
+# Basic information (used in the hero, <title>, and meta tags)
+# ---------------------------------------------------------------------------
 title: Shane Rybacki
-position: PhD Student
-affiliation: Duke University, Department of Statistical Science
+position: PhD Student in Statistical Science
+affiliation: Duke University
+# affiliation_link: https://stat.duke.edu/
 email: shane.rybacki@duke.edu
 
-# Search Engine Optimization (SEO)
-# The following information is used to improve the website traffic from search engines, e.g., Google.
-keywords: shane rybacki statistics phd student duke statistical science 
-description: The personal website for Shane Rybacki, a first year PhD Student in Statistical Science at Duke University.
-canonical: https://minimal-light-theme.yliu.me/
+# SEO
+description: Shane Rybacki is a PhD student in Statistical Science at Duke University.
+keywords: shane rybacki, statistics, statistical genetics, phd student, duke, statistical science
+url: https://shanerybacki.github.io
+baseurl: ""
 
-# Links 
-# If you don't need one of them, you may delete the corresponding line.
+# ---------------------------------------------------------------------------
+# Links (delete a line to hide its icon)
+# ---------------------------------------------------------------------------
 google_scholar: https://scholar.google.com/citations?user=hU0jpoQAAAAJ&hl=en&oi=ao
-# cv_link: assets/files/curriculum_vitae.pdf
 github_link: https://github.com/shanerybacki
 linkedin: https://www.linkedin.com/in/rybackishane
+# cv_link: /assets/files/curriculum_vitae.pdf   # uncomment once the CV is updated
 
+# Images
+avatar: /assets/img/shane_rybacki_gscholar.png
+favicon: /assets/img/favicon.svg
 
-# Images (e.g., your profile picture and your website's favicon) 
-# "favicon" and "favicon_dark" are used for the light and dark modes, respectively. 
-avatar: ./assets/img/shane_rybacki_gscholar.png
-favicon: ./assets/img/shane_rybacki_gscholar.png
-# favicon_dark: ./assets/img/favicon-dark.png
+# ---------------------------------------------------------------------------
+# Build
+# ---------------------------------------------------------------------------
+markdown: kramdown
+sass:
+  style: compressed
 
-# Footnote
-# You may use the option to disable the footnote, "Powered by Jekyll and Minimal Light theme."
-enable_footnote: false
-
-# Auto Dark Mode
-# You may use the option to disable the automatic dark theme
-auto_dark_mode: true
-
-# Font
-# You can use this option to choose between Serif or Sans Serif fonts.
-font: "Serif" # or "Sans Serif"
-
-# Google Analytics ID
-# Please remove this if you don't use Google Analytics
-google_analytics: UA-111540567-4
-
-# Use this project as a remote theme for GitHub Pages
-# See the guide here: https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/adding-a-theme-to-your-github-pages-site-using-jekyll
-remote_theme: yaoyao-liu/minimal-light
-
-# The following files will be removed from the generated website.
 exclude:
   - Gemfile
   - Gemfile.lock
   - README.md
-  - README_zh_Hans.md
-  - README_zh_Hant.md
-  - README_de.md
   - LICENSE
-  - minimal-light.gemspec
-  - html_source_file/
+  - vendor/

@@ -1,0 +1,12 @@
+# Top navigation. On the single-page site these are anchors on the homepage.
+# To add a separate page later, create e.g. `blog.md` with `layout: default`
+# and add an entry like:  - title: Blog
+#                           url: /blog/
+- title: About
+  url: /#about
+- title: Research
+  url: /#research
+- title: Teaching
+  url: /#teaching
+- title: Education
+  url: /#education

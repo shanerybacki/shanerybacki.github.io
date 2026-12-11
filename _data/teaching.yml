@@ -1,0 +1,11 @@
+# Most recent first.
+- role: Teaching Assistant
+  courses:
+    - code: STA 221
+      title: "Regression Analysis: Theory and Applications"
+      term: Fall 2026
+      school: Duke University
+    - code: STA 210
+      title: Regression Analysis
+      term: Spring 2026
+      school: Duke University

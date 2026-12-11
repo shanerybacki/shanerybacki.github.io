@@ -1,0 +1,17 @@
+# One entry per school; list each degree underneath.
+# color: "duke" (blue) or "ut" (burnt orange) for the degree abbreviations.
+- school: Duke University
+  color: duke
+  dates: 2025 – Present
+  degrees:
+    - degree: PhD
+      field: Statistical Science
+
+- school: The University of Texas at Austin
+  color: ut
+  dates: 2020 – 2024
+  degrees:
+    - degree: BS
+      field: Mathematics
+    - degree: BBA
+      field: Business Honors

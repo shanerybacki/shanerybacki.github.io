@@ -1,0 +1,14 @@
+<ul class="social">
+  {% if site.google_scholar %}
+  <li><a href="{{ site.google_scholar }}" aria-label="Google Scholar" rel="noopener"><i class="ai ai-google-scholar"></i></a></li>
+  {% endif %}
+  {% if site.github_link %}
+  <li><a href="{{ site.github_link }}" aria-label="GitHub" rel="noopener"><i class="fa-brands fa-github"></i></a></li>
+  {% endif %}
+  {% if site.linkedin %}
+  <li><a href="{{ site.linkedin }}" aria-label="LinkedIn" rel="noopener"><i class="fa-brands fa-linkedin"></i></a></li>
+  {% endif %}
+  {% if site.cv_link %}
+  <li><a class="cv-link" href="{{ site.cv_link | relative_url }}">CV</a></li>
+  {% endif %}
+</ul>

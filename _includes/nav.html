@@ -1,0 +1,29 @@
+<header class="site-nav">
+  <div class="container nav-inner">
+    <a class="wordmark" href="{{ '/' | relative_url }}">
+      {% if site.avatar and page.layout == 'home' %}<img class="wordmark-avatar" src="{{ site.avatar | relative_url }}" alt="" aria-hidden="true">{% endif %}
+      <span>{{ site.title }}</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul>
+        {% for item in site.data.nav %}
+        <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Toggle light/dark mode" title="Toggle light/dark mode">
+      <i class="fa-solid fa-moon icon-moon" aria-hidden="true"></i>
+      <i class="fa-solid fa-sun icon-sun" aria-hidden="true"></i>
+    </button>
+    <script>
+      document.querySelector(".theme-toggle").addEventListener("click", function () {
+        var root = document.documentElement;
+        var current = root.dataset.theme ||
+          (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        var next = current === "dark" ? "light" : "dark";
+        root.dataset.theme = next;
+        try { localStorage.setItem("theme", next); } catch (e) {}
+      });
+    </script>
+  </div>
+</header>

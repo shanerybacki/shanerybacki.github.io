@@ -1,0 +1,97 @@
+---
+layout: default
+---
+<aside class="side-profile" aria-label="Profile">
+  {% if site.avatar %}<img class="avatar" src="{{ site.avatar | relative_url }}" alt="">{% endif %}
+  <p class="side-name">{{ site.title }}</p>
+  <p class="hero-role">{{ site.position }}</p>
+  <p class="hero-affil">
+    {% if site.department %}<span>{{ site.department }}</span><span class="sep">, </span>{% endif %}
+    <span>{% if site.affiliation_link %}<a href="{{ site.affiliation_link }}">{{ site.affiliation }}</a>{% else %}{{ site.affiliation }}{% endif %}</span>
+  </p>
+  {% if site.email %}<p class="hero-email">{{ site.email }}</p>{% endif %}
+  {% include social.html %}
+</aside>
+
+<section class="hero">
+  {% if site.avatar %}
+  <img class="avatar" src="{{ site.avatar | relative_url }}" alt="Photo of {{ site.title }}" width="152" height="152">
+  {% endif %}
+  <div class="hero-text">
+    <h1>{{ site.title }}</h1>
+    <p class="hero-role">{{ site.position }}</p>
+    <p class="hero-affil">
+      {% if site.department %}<span>{{ site.department }}</span><span class="sep">, </span>{% endif %}
+      <span>{% if site.affiliation_link %}<a href="{{ site.affiliation_link }}">{{ site.affiliation }}</a>{% else %}{{ site.affiliation }}{% endif %}</span>
+    </p>
+    {% if site.email %}<p class="hero-email">{{ site.email }}</p>{% endif %}
+    {% include social.html %}
+  </div>
+</section>
+
+<section id="about" class="section">
+  <h2 class="section-label">About Me</h2>
+  <div class="prose">
+    {{ content }}
+  </div>
+</section>
+
+<section id="research" class="section">
+  <h2 class="section-label">Research</h2>
+  {% include publications.html %}
+</section>
+
+<section id="teaching" class="section">
+  <h2 class="section-label">Teaching</h2>
+  {% for group in site.data.teaching %}
+  <h3 class="group-title">{{ group.role }}</h3>
+  <ul class="rows">
+    {% for c in group.courses %}
+    <li class="row">
+      <div>
+        <span class="row-main"><span class="code">{{ c.code }}</span> {{ c.title }}</span>
+        <span class="row-sub">{{ c.school }}</span>
+      </div>
+      <span class="row-date">{{ c.term }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endfor %}
+</section>
+
+<section id="education" class="section">
+  <h2 class="section-label">Education</h2>
+  <ul class="rows">
+    {% for s in site.data.education %}
+    <li class="row">
+      <div>
+        <span class="row-main">{{ s.school }}</span>
+        {% for d in s.degrees %}
+        <span class="row-sub"><span class="degree degree-{{ s.color }}">{{ d.degree }}</span>, {{ d.field }}</span>
+        {% endfor %}
+      </div>
+      <span class="row-date">{{ s.dates }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<script>
+  // Once the hero has fully scrolled off screen, add html.past-hero.
+  // Wide screens: the side profile slides in from the left.
+  // Medium screens: a small photo appears next to the name in the top bar.
+  (function () {
+    var hero = document.querySelector(".hero");
+    if (!hero) return;
+    var root = document.documentElement, ticking = false;
+    function update() {
+      ticking = false;
+      root.classList.toggle("past-hero", hero.getBoundingClientRect().bottom < 60);
+    }
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  })();
+</script>

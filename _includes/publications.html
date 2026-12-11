@@ -1,0 +1,34 @@
+{% comment %}
+  Renders site.data.publications.main.
+  Fields: title, authors, image, notes (status pill), venue,
+          pdf, biorxiv, arxiv, code, page, slides, bibtex
+{% endcomment %}
+<ol class="pubs">
+  {% for pub in site.data.publications.main %}
+  {% assign primary = pub.biorxiv | default: pub.arxiv | default: pub.page | default: pub.pdf %}
+  <li class="pub">
+    {% if pub.image %}
+    <a class="pub-thumb" href="{{ primary }}" tabindex="-1" aria-hidden="true">
+      <img src="{{ pub.image | relative_url }}" alt="" loading="lazy">
+    </a>
+    {% endif %}
+    <div class="pub-body">
+      <h3 class="pub-title">
+        {% if primary %}<a href="{{ primary }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}
+      </h3>
+      <p class="pub-authors">{{ pub.authors }}</p>
+      <div class="pub-meta">
+        {% if pub.notes %}<span class="pill">{{ pub.notes }}</span>{% endif %}
+        {% if pub.venue %}<span class="pub-venue">{{ pub.venue }}</span>{% endif %}
+        {% if pub.pdf %}<a class="chip" href="{{ pub.pdf }}">PDF</a>{% endif %}
+        {% if pub.biorxiv %}<a class="chip" href="{{ pub.biorxiv }}">bioRxiv</a>{% endif %}
+        {% if pub.arxiv %}<a class="chip" href="{{ pub.arxiv }}">arXiv</a>{% endif %}
+        {% if pub.code %}<a class="chip" href="{{ pub.code }}">Code</a>{% endif %}
+        {% if pub.slides %}<a class="chip" href="{{ pub.slides }}">Slides</a>{% endif %}
+        {% if pub.page %}<a class="chip" href="{{ pub.page }}">Project</a>{% endif %}
+        {% if pub.bibtex %}<a class="chip" href="{{ pub.bibtex }}">BibTeX</a>{% endif %}
+      </div>
+    </div>
+  </li>
+  {% endfor %}
+</ol>
