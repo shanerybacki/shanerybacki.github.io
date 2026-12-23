@@ -1,6 +1,10 @@
 # Most recent first.
 - role: Teaching Assistant
   courses:
+    - code: STA 345
+      title: Statistical Methods for Sports Analytics
+      term: Spring 2027
+      school: Duke University
     - code: STA 221
       title: "Regression Analysis: Theory and Applications"
       term: Fall 2026

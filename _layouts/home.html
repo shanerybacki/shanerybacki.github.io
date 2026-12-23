@@ -29,8 +29,7 @@ layout: default
   </div>
 </section>
 
-<section id="about" class="section">
-  <h2 class="section-label">About Me</h2>
+<section id="about" class="section intro">
   <div class="prose">
     {{ content }}
   </div>
@@ -71,6 +70,17 @@ layout: default
         {% endfor %}
       </div>
       <span class="row-date">{{ s.dates }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section id="misc" class="section">
+  <h2 class="section-label">Miscellaneous</h2>
+  <ul class="misc-list">
+    {% for m in site.data.misc %}
+    <li>
+      {% if m.url and m.text contains "[" %}{% assign before = m.text | split: "[" | first %}{% assign rest = m.text | split: "[" | last %}{% assign word = rest | split: "]" | first %}{% assign after = rest | remove_first: word | remove_first: "]" %}{{ before }}<a{% if m.color %} class="link-{{ m.color }}"{% endif %} href="{{ m.url }}" target="_blank" rel="noopener">{{ word }}</a>{{ after }}{% else %}{{ m.text }}{% endif %}
     </li>
     {% endfor %}
   </ul>

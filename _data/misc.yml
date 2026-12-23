@@ -1,0 +1,11 @@
+# Bullets in the Miscellaneous section at the bottom of the homepage.
+# `text` is the sentence. Put [square brackets] around the word(s) to link;
+# `url` is where that link goes. `color` (optional): emory (yellow) or ut (orange).
+# Leave out `url` (and the brackets) for a plain bullet.
+
+- text: My brother [Dylan] also does similarly mathy research in optimization.
+  url: https://dnrybacki.github.io/
+  color: emory
+
+- text: I play double bass in the [Durham Medical Orchestra].
+  url: https://www.dmomusic.org/
